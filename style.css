@@ -1,0 +1,399 @@
+/* =========================
+RESET
+========================= */
+
+* html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #090909;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* =========================
+HERO
+========================= */
+
+/* HERO */
+.hero {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  align-items: flex-start; /* sobe o conteúdo */
+  justify-content: center;
+
+  text-align: center;
+
+  overflow: hidden;
+
+  padding-top: 120px;
+
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)),
+    url("https://i.pinimg.com/originals/a1/58/e7/a158e7827bceca7a9b24c91f798f0840.gif");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* TEXTO NA FRENTE */
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* TÍTULO PRINCIPAL */
+.hero h1 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: 10px;
+  pading: 90px 220px;
+
+  animation:
+    smokeEffect 2.5s ease,
+    neonGlow 2.5s infinite alternate;
+
+  text-shadow:
+    0 0 10px #fff,
+    0 0 25px #ff0000,
+    0 0 45px #8b0000;
+}
+
+/* TEXTO */
+.hero p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #d7d7d7;
+
+  opacity: 0;
+  animation: fadeInUp 4s ease forwards;
+  animation-delay: 11s;
+}
+
+/* BOTÃO */
+.hero-btn {
+  display: inline-block;
+  margin-top: 35px;
+
+  background: #8b0000;
+  color: white;
+  padding: 15px 35px;
+
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 4px;
+
+  transition: 0.4s;
+
+  animation: pulseRed 2s infinite;
+}
+
+.hero-btn:hover {
+  transform: translateY(-4px);
+  background: #a30000;
+}
+
+/* =========================
+SEÇÕES
+========================= */
+
+section {
+  padding: 100px 8%;
+}
+
+.section-title {
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: 2.8rem;
+  margin-bottom: 60px;
+}
+
+/* =========================
+STORY CARDS
+========================= */
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.story-card {
+  background: #121212;
+  padding: 35px;
+  border-radius: 12px;
+  transition: 0.4s;
+}
+
+.story-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.15);
+}
+
+/* =========================
+CHARACTERS
+========================= */
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.character-card {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  transition: 0.4s;
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  border-color: #ff2e2e;
+
+  box-shadow:
+    0 0 15px rgba(255, 0, 0, 0.3),
+    0 0 40px rgba(255, 0, 0, 0.15);
+}
+
+.character-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: 0.7s;
+}
+
+.character-card:hover img {
+  transform: scale(1.08);
+}
+
+/* INFO CARD */
+.character-info {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+
+  padding: 25px;
+
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+
+  transform: translateY(70px);
+  transition: 0.5s;
+}
+
+.character-card:hover .character-info {
+  transform: translateY(0);
+}
+
+.character-info h3 {
+  font-family: "Cinzel", serif;
+  font-size: 2rem;
+}
+
+/* =========================
+GALLERY
+========================= */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+
+  border-radius: 10px;
+
+  transition: 0.5s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer {
+  padding: 35px;
+  text-align: center;
+  color: #999;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* =========================
+ANIMAÇÕES
+========================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes smokeEffect {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseRed {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(255, 0, 0, 0);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.45);
+  }
+}
+
+@keyframes neonGlow {
+  from {
+    text-shadow: 0 0 10px #ff3b3b;
+  }
+  to {
+    text-shadow: 0 0 40px #8b0000;
+  }
+}
+
+/* =========================
+INTRO CINEMÁTICA
+========================= */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+  pointer-events: none;
+
+  animation: introExit 2s ease forwards;
+  animation-delay: 4s;
+}
+
+/* fumaça */
+.intro-smoke {
+  position: absolute;
+  inset: -30%;
+
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.08), transparent 40%);
+
+  filter: blur(90px);
+  animation: smokeMove 8s infinite;
+}
+
+/* texto intro */
+.intro-content {
+  text-align: center;
+  z-index: 2;
+}
+
+.intro-content h1 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(3rem, 8vw, 8rem);
+
+  animation:
+    titleReveal 2s ease forwards,
+    neonPulse 2s infinite;
+}
+
+.intro-content p {
+  margin-top: 15px;
+  opacity: 0;
+  animation: fadeInUp 1.8s forwards;
+  animation-delay: 1.2s;
+}
+
+/* intro animations */
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: blur(18px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes neonPulse {
+  from {
+    text-shadow: 0 0 10px red;
+  }
+  to {
+    text-shadow: 0 0 40px #8b0000;
+  }
+}
+
+@keyframes smokeMove {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes introExit {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
